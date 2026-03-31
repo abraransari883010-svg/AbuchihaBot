@@ -1,0 +1,22 @@
+from telethon import TelegramClient
+import asyncio
+
+api_id = 20382758
+api_hash = "f14ace9d4417a6408a9fd4b4a4ed6491"
+
+message = "Join my channel 
+👇AJ PHIR GIVEAWAY HOGAWinner 🏆 Giveaway Done ✅https://t.me/+LIIzuk2GiB1jMjll"
+
+async def main():
+    async with TelegramClient("session", api_id, api_hash) as client:
+        dialogs = await client.get_dialogs()
+
+        for dialog in dialogs:
+            try:
+                await client.send_message(dialog.id, message)
+                print("Sent to:", dialog.name)
+                await asyncio.sleep(20)
+            except:
+                pass
+
+asyncio.run(main()
